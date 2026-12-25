@@ -1,0 +1,34 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "finreminder",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "dist",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "finreminder",
+			"database_id": "af8e076c-d048-4302-90ab-89cd26b21166",
+			"migrations_dir": "migrations"
+		}
+	],
+	// UTC. The second run is a retry: a reminder is never sent twice on one day.
+	"triggers": {
+		"crons": [
+			"0 8 * * *",
+			"0 16 * * *"
+		]
+	},
+	"vars": {
+		"TIMEZONE": "Europe/Warsaw"
+	},
+	"observability": {
+		"enabled": true
+	}
+}
